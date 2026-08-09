@@ -1,0 +1,543 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>JanSahay | Government Services</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            background: #f5f7fa;
+            color: #222;
+        }
+
+        footer {
+    margin-top: auto;
+}
+
+        /* ================= NAVBAR ================= */
+
+        .navbar {
+            background: white;
+            padding: 18px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.08);
+        }
+
+        .logo {
+            font-size: 26px;
+            font-weight: bold;
+            color: #222;
+        }
+
+        .logo span {
+            color: #ff7a00;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 30px;
+            list-style: none;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            font-size: 15px;
+            font-weight: 500;
+        }
+
+        .nav-links a:hover {
+            color: #ff7a00;
+        }
+
+
+        /* ================= HERO ================= */
+
+        .hero {
+            text-align: center;
+            padding: 90px 20px;
+            background: linear-gradient(135deg, #fff4e8, #ffffff);
+        }
+
+        .hero h1 {
+            font-size: 46px;
+            margin-bottom: 18px;
+        }
+
+        .hero h1 span {
+            color: #ff7a00;
+        }
+
+        .hero p {
+            color: #666;
+            font-size: 18px;
+            margin-bottom: 35px;
+        }
+
+
+        /* ================= SEARCH ================= */
+
+        .search-box {
+            width: 90%;
+            max-width: 650px;
+            margin: auto;
+            display: flex;
+            background: white;
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.12);
+        }
+
+        .search-box input {
+            flex: 1;
+            border: none;
+            outline: none;
+            padding: 17px;
+            font-size: 16px;
+        }
+
+        .search-box button {
+            border: none;
+            background: #ff7a00;
+            color: white;
+            padding: 17px 28px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+
+        .search-box button:hover {
+            background: #e66d00;
+        }
+
+
+        /* ================= COMMON SECTION ================= */
+
+        .container {
+            width: 84%;
+            max-width: 1200px;
+            margin: 60px auto;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 35px;
+        }
+
+        .section-title h2 {
+            font-size: 30px;
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: #777;
+        }
+
+
+        /* ================= SERVICES ================= */
+
+        .categories {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .category {
+            background: white;
+            padding: 30px 20px;
+            text-align: center;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+            transition: 0.3s;
+        }
+
+        .category:hover {
+            transform: translateY(-5px);
+        }
+
+        .category .icon {
+            font-size: 40px;
+            margin-bottom: 15px;
+        }
+
+        .category h3 {
+            margin-bottom: 8px;
+        }
+
+        .category p {
+            color: #777;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+
+        /* ================= SCHEMES ================= */
+
+        .schemes {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px;
+        }
+
+        .scheme-card {
+            background: white;
+            padding: 28px;
+            border-radius: 10px;
+            box-shadow: 0 3px 12px rgba(0, 0, 0, 0.07);
+        }
+
+        .scheme-card h3 {
+            margin-bottom: 12px;
+        }
+
+        .scheme-card p {
+            color: #666;
+            line-height: 1.6;
+            margin-bottom: 20px;
+        }
+
+        .scheme-card a {
+            color: #ff7a00;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .scheme-card a:hover {
+            text-decoration: underline;
+        }
+
+
+        /* ================= FOOTER ================= */
+
+        footer {
+    width: 100%;
+    margin-top: 80px;
+    padding: 35px 20px;
+    background: #222;
+    color: #ffffff;
+    text-align: center;
+}
+
+footer p {
+    margin: 0;
+    font-size: 15px;
+    color: #dddddd;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#home,
+#services,
+#government-schemes,
+#about {
+    scroll-margin-top: 80px;
+}
+
+
+        /* ================= MOBILE ================= */
+
+        @media (max-width: 800px) {
+
+            .nav-links {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 34px;
+            }
+
+            .categories {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .schemes {
+                grid-template-columns: 1fr;
+            }
+        }
+
+
+        @media (max-width: 500px) {
+
+            .categories {
+                grid-template-columns: 1fr;
+            }
+
+            .search-box {
+                flex-direction: column;
+            }
+
+            .search-box button {
+                width: 100%;
+            }
+        }
+
+        .category {
+    text-decoration: none;
+    color: #222;
+}
+
+
+html {
+    scroll-behavior: smooth;
+}
+
+#government-schemes {
+    scroll-margin-top: 30px;
+}
+    </style>
+
+</head>
+
+
+<body>
+
+
+    <!-- ================= NAVBAR ================= -->
+
+    <nav class="navbar">
+
+    <div class="logo">
+        Jan<span>Sahay</span> 🇮🇳
+    </div>
+
+    <ul class="nav-links">
+
+        <li>
+            <a href="#home">Home</a>
+        </li>
+
+        <li>
+            <a href="#government-schemes">Government Schemes</a>
+        </li>
+
+        <li>
+            <a href="#services">Services</a>
+        </li>
+
+        <li>
+            <a href="#about">About</a>
+        </li>
+
+    </ul>
+
+</nav>
+    <!-- ================= HERO ================= -->
+
+    <section class="hero" id="home">
+
+        <h1>
+            Government Services
+            <span>Made Simple</span>
+        </h1>
+
+        <p>
+            Find government schemes and services for you and your family.
+        </p>
+
+
+        <form method="GET" action="/" class="search-box">
+
+    <input
+        type="text"
+        name="q"
+        value="{{ query }}"
+        placeholder="Search government schemes or services..."
+    >
+
+    <button type="submit">
+        Search
+    </button>
+
+</form>
+
+    </section>
+
+
+    <!-- ================= SERVICES ================= -->
+
+    <section class="container" id="services">
+
+        <div class="section-title">
+
+            <h2>
+                Explore Services
+            </h2>
+
+            <p>
+                Find government services according to your needs
+            </p>
+
+        </div>
+
+
+        <div class="categories">
+
+    <a href="?category=education" class="category">
+        <div class="icon">Education</div>
+        <h3>Education</h3>
+        <p>Scholarships, student support and education schemes.</p>
+    </a>
+
+    <a href="?category=health" class="category">
+        <div class="icon">Health</div>
+        <h3>Health</h3>
+        <p>Healthcare schemes and government health services.</p>
+    </a>
+
+    <a href="?category=employment" class="category">
+        <div class="icon">Jobs</div>
+        <h3>Employment</h3>
+        <p>Employment opportunities and government job schemes.</p>
+    </a>
+
+    <a href="?category=agriculture" class="category">
+        <div class="icon">Agriculture</div>
+        <h3>Agriculture</h3>
+        <p>Farmer schemes, subsidies and agricultural support.</p>
+    </a>
+
+</div>
+
+    </section>
+
+
+    <!-- ================= POPULAR SCHEMES ================= -->
+
+    <section class="container" id = "goverment-schemes">
+
+        <div class="section-title">
+
+            <h2>
+                Popular Government Schemes
+            </h2>
+
+            <p>
+                Some important government schemes
+            </p>
+
+        </div>
+
+        {% if query %}
+    <p style="margin-bottom: 20px; color: #666;">
+        Search results for: <strong>{{ query }}</strong>
+    </p>
+     {% endif %}
+
+
+       <div class="schemes">
+
+    {% for scheme in schemes %}
+
+    <div class="scheme-card">
+
+        <h3>
+            {{ scheme.name }}
+        </h3>
+
+        <p>
+            {{ scheme.description }}
+        </p>
+
+        <a href="{% url 'scheme_detail' scheme.id %}">
+    View Details →
+</a>
+
+    </div>
+
+    {% empty %}
+
+    <div class="scheme-card">
+
+        <h3>No schemes available</h3>
+
+        <p>
+            Government schemes will appear here soon.
+        </p>
+
+    </div>
+
+    {% endfor %}
+
+</div>
+    </section>
+
+
+    <section class="container about-section" id="about">
+
+    <div class="section-title">
+        <h2>About JanSahay</h2>
+        <p>
+            JanSahay makes it easier for citizens to discover
+            government schemes and services.
+        </p>
+    </div>
+
+    <div class="about-content">
+
+        <p>
+            
+           
+        </p>
+
+    </div>
+
+</section>
+
+    <!-- ================= FOOTER ================= -->
+
+    <footer>
+
+        <p>
+            © 2026 JanSahay | Serving India
+        </p>
+
+    </footer>
+
+
+    <script>
+
+    document.addEventListener("DOMContentLoaded", function () {
+
+        const params = new URLSearchParams(window.location.search);
+        const category = params.get("category");
+
+        if (category) {
+
+            setTimeout(function () {
+
+                const schemesSection =
+                    document.getElementById("government-schemes");
+
+                if (schemesSection) {
+
+                    schemesSection.scrollIntoView({
+                        behavior: "smooth",
+                        block: "start"
+                    });
+
+                }
+
+            }, 300);
+        }
+
+    });
+
+</script>
+
+
+</body>
+
+</html>
