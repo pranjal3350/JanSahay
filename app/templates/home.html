@@ -245,6 +245,70 @@ html {
 #about {
     scroll-margin-top: 80px;
 }
+.categories {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+.category {
+    display: block;
+    text-decoration: none;
+    color: #222;
+    background: white;
+    padding: 30px 20px;
+    text-align: center;
+    border-radius: 10px;
+    box-shadow: 0 3px 10px rgba(0,0,0,0.07);
+    transition: 0.3s;
+    cursor: pointer;
+}
+
+.category:hover {
+    transform: translateY(-5px);
+}
+
+.category .icon {
+    font-size: 40px;
+    margin-bottom: 12px;
+}
+
+.category h3 {
+    margin-bottom: 8px;
+}
+
+
+.ai-link {
+    background: #ff7a00;
+    color: white !important;
+    padding: 10px 16px;
+    border-radius: 7px;
+    font-weight: bold !important;
+}
+
+.ai-link:hover {
+    background: #e66d00;
+}
+
+
+.category p {
+    color: #777;
+    font-size: 14px;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+#government-schemes {
+    scroll-margin-top: 80px;
+}
+
+@media (max-width: 768px) {
+    .categories {
+        grid-template-columns: 1fr;
+    }
+}
 
 
         /* ================= MOBILE ================= */
@@ -314,24 +378,26 @@ html {
     </div>
 
     <ul class="nav-links">
+    <li><a href="{% url 'home' %}">Home</a></li>
 
-        <li>
-            <a href="#home">Home</a>
-        </li>
+    <li>
+        <a href="#schemes">Government Schemes</a>
+    </li>
 
-        <li>
-            <a href="#government-schemes">Government Schemes</a>
-        </li>
+    <li>
+        <a href="#services">Services</a>
+    </li>
 
-        <li>
-            <a href="#services">Services</a>
-        </li>
+    <li>
+        <a href="#about">About</a>
+    </li>
 
-        <li>
-            <a href="#about">About</a>
-        </li>
-
-    </ul>
+    <li>
+        <a href="{% url 'ai_assistant' %}" class="ai-link">
+            🤖 Ask AI
+        </a>
+    </li>
+</ul>
 
 </nav>
     <!-- ================= HERO ================= -->
@@ -370,48 +436,52 @@ html {
 
     <section class="container" id="services">
 
-        <div class="section-title">
+    <div class="section-title">
+        <h2>Explore Services</h2>
+        <p>Find services according to your needs</p>
+    </div>
 
-            <h2>
-                Explore Services
-            </h2>
+    <div class="categories">
 
-            <p>
-                Find government services according to your needs
-            </p>
+        <a href="?category=education#government-schemes" class="category">
+            <div class="icon">🎓</div>
+            <h3>Education</h3>
+            <p>Scholarships and education schemes</p>
+        </a>
 
-        </div>
+        <a href="?category=health#government-schemes" class="category">
+            <div class="icon">🏥</div>
+            <h3>Health</h3>
+            <p>Healthcare schemes and services</p>
+        </a>
 
+        <a href="?category=employment#government-schemes" class="category">
+            <div class="icon">💼</div>
+            <h3>Employment</h3>
+            <p>Jobs and employment schemes</p>
+        </a>
 
-        <div class="categories">
+        <a href="?category=agriculture#government-schemes" class="category">
+            <div class="icon">🌾</div>
+            <h3>Agriculture</h3>
+            <p>Farmer schemes and support</p>
+        </a>
 
-    <a href="?category=education" class="category">
-        <div class="icon">Education</div>
-        <h3>Education</h3>
-        <p>Scholarships, student support and education schemes.</p>
-    </a>
+        <a href="?category=housing#government-schemes" class="category">
+            <div class="icon">🏠</div>
+            <h3>Housing</h3>
+            <p>Housing assistance and schemes</p>
+        </a>
 
-    <a href="?category=health" class="category">
-        <div class="icon">Health</div>
-        <h3>Health</h3>
-        <p>Healthcare schemes and government health services.</p>
-    </a>
+        <a href="?category=women%20%26%20child#government-schemes" class="category">
+            <div class="icon">👩‍👧</div>
+            <h3>Women &amp; Child</h3>
+            <p>Women and child welfare schemes</p>
+        </a>
 
-    <a href="?category=employment" class="category">
-        <div class="icon">Jobs</div>
-        <h3>Employment</h3>
-        <p>Employment opportunities and government job schemes.</p>
-    </a>
+    </div>
 
-    <a href="?category=agriculture" class="category">
-        <div class="icon">Agriculture</div>
-        <h3>Agriculture</h3>
-        <p>Farmer schemes, subsidies and agricultural support.</p>
-    </a>
-
-</div>
-
-    </section>
+</section>
 
 
     <!-- ================= POPULAR SCHEMES ================= -->

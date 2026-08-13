@@ -1,15 +1,12 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
     <title>{{ scheme.name }} | JanSahay</title>
 
     <style>
-
         * {
             margin: 0;
             padding: 0;
@@ -25,11 +22,11 @@
         .navbar {
             background: white;
             padding: 18px 8%;
-            box-shadow: 0 2px 10px rgba(0,0,0,0.08);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.08);
         }
 
         .logo {
-            font-size: 26px;
+            font-size: 25px;
             font-weight: bold;
         }
 
@@ -43,15 +40,7 @@
             margin: 60px auto;
         }
 
-        .back {
-            display: inline-block;
-            margin-bottom: 25px;
-            color: #ff7a00;
-            text-decoration: none;
-            font-weight: bold;
-        }
-
-        .card {
+        .scheme-detail {
             background: white;
             padding: 40px;
             border-radius: 12px;
@@ -62,13 +51,15 @@
             display: inline-block;
             background: #fff0df;
             color: #ff7a00;
-            padding: 6px 12px;
+            padding: 7px 14px;
             border-radius: 20px;
-            font-size: 13px;
-            margin-bottom: 15px;
+            font-size: 14px;
+            font-weight: bold;
+            margin-bottom: 18px;
         }
 
         h1 {
+            font-size: 36px;
             margin-bottom: 20px;
         }
 
@@ -77,8 +68,8 @@
         }
 
         .section h2 {
+            font-size: 22px;
             margin-bottom: 10px;
-            font-size: 20px;
         }
 
         .section p {
@@ -88,136 +79,95 @@
 
         .official-link {
             display: inline-block;
-            margin-top: 25px;
+            margin-top: 30px;
+            padding: 13px 22px;
             background: #ff7a00;
             color: white;
-            padding: 12px 20px;
-            border-radius: 6px;
             text-decoration: none;
+            border-radius: 7px;
+            font-weight: bold;
+        }
+
+        .back {
+            display: inline-block;
+            margin-top: 25px;
+            color: #ff7a00;
+            text-decoration: none;
+            font-weight: bold;
         }
 
         footer {
-            margin-top: 80px;
+            margin-top: 70px;
+            padding: 25px;
+            text-align: center;
             background: #222;
             color: white;
-            text-align: center;
-            padding: 25px;
         }
-
     </style>
-
 </head>
-
 
 <body>
 
-
     <nav class="navbar">
-
         <div class="logo">
-            Jan<span>Sahay</span>
+            Jan<span>Sahay</span> 🇮🇳
         </div>
-
     </nav>
 
+    <main class="container">
 
-    <div class="container">
+        <div class="scheme-detail">
 
-        <a href="/" class="back">
-            ← Back to JanSahay
-        </a>
+            <div class="category">
+                {{ scheme.category|title }}
+            </div>
 
-
-        <div class="card">
-
-            <span class="category">
-                {{ scheme.get_category_display }}
-            </span>
-
-            <h1>
-                {{ scheme.name }}
-            </h1>
-
+            <h1>{{ scheme.name }}</h1>
 
             <div class="section">
-
-                <h2>
-                    About This Scheme
-                </h2>
-
+                <h2>About the Scheme</h2>
                 <p>
                     {{ scheme.description }}
                 </p>
-
             </div>
 
-
             <div class="section">
-
-                <h2>
-                    Eligibility
-                </h2>
-
+                <h2>Eligibility</h2>
                 <p>
                     {{ scheme.eligibility }}
                 </p>
-
             </div>
 
-
             <div class="section">
-
-                <h2>
-                    Benefits
-                </h2>
-
+                <h2>Benefits</h2>
                 <p>
                     {{ scheme.benefits }}
                 </p>
-
             </div>
 
-
-            <div class="section">
-
-                <h2>
-                    Required Documents
-                </h2>
-
-                <p>
-                    {{ scheme.documents }}
-                </p>
-
-            </div>
-
-
-            {% if scheme.official_website %}
-
-            <a
-                href="{{ scheme.official_website }}"
-                target="_blank"
-                class="official-link"
-            >
-                Visit Official Website
-            </a>
-
+            {% if scheme.official_link %}
+                <a
+                    href="{{ scheme.official_link }}"
+                    target="_blank"
+                    class="official-link"
+                >
+                    Visit Official Website →
+                </a>
             {% endif %}
 
+            <br>
+
+            <a href="{% url 'home' %}" class="back">
+                ← Back to JanSahay
+            </a>
 
         </div>
 
-    </div>
-
+    </main>
 
     <footer>
-
-        <p>
-            © 2026 JanSahay | Serving India
-        </p>
-
+        © 2026 JanSahay | Serving India 🇮🇳
     </footer>
 
-
 </body>
-
 </html>

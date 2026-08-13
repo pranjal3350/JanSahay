@@ -4,19 +4,6 @@ from .models import Scheme
 
 @admin.register(Scheme)
 class SchemeAdmin(admin.ModelAdmin):
-    list_display = (
-        'name',
-        'category',
-        'is_active',
-        'created_at',
-    )
-
-    list_filter = (
-        'category',
-        'is_active',
-    )
-
-    search_fields = (
-        'name',
-        'description',
-    )
+    list_display = ("name", "category")
+    list_filter = ("category",)
+    search_fields = ("name", "description", "eligibility")

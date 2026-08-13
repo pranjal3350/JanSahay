@@ -9,7 +9,7 @@ class Scheme(models.Model):
         ('employment', 'Employment'),
         ('agriculture', 'Agriculture'),
         ('housing', 'Housing'),
-        ('women', 'Women & Child'),
+        ('women & child', 'Women & Child'),
         ('finance', 'Finance'),
     ]
 
@@ -21,24 +21,9 @@ class Scheme(models.Model):
     )
 
     description = models.TextField()
-
     eligibility = models.TextField()
-
     benefits = models.TextField()
-
-    documents = models.TextField()
-
-    official_website = models.URLField(
-        blank=True
-    )
-
-    is_active = models.BooleanField(
-        default=True
-    )
-
-    created_at = models.DateTimeField(
-        auto_now_add=True
-    )
+    official_link = models.URLField(blank=True)
 
     def __str__(self):
         return self.name

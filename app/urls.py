@@ -9,4 +9,5 @@ urlpatterns=[
         views.scheme_detail,
         name='scheme_detail'
     ),
+    path('ai/', views.ai_assistant, name='ai_assistant'),
 ]
